@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekrutmen PT. Bina Sarana Sukses - Multi Step Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 flex flex-col items-center">
+
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+        <!-- Header & Progress Bar -->
+        <div class="bg-blue-800 p-6 text-white text-center">
+            <div class="flex flex-col items-center justify-center gap-3 mb-2">
+                <div class="flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=1bZayT6Ch4QrcMqjZTC4jkHkB_uVHDoa4&sz=w800" alt="Logo PT. Bina Sarana Sukses" class="h-10 w-auto object-contain bg-white p-1 rounded-sm" onerror="this.style.display='none'">
+                    <h1 class="text-2xl font-bold uppercase tracking-wider">PT. Bina Sarana Sukses</h1>
+                </div>
+                <p class="text-blue-200 text-sm">People Development Logistik - Pendaftaran Kerja</p>
+            </div>
+            
+            <!-- Progress Stepper -->
+            <div class="mt-6 flex items-center justify-between px-2 max-w-sm mx-auto">
+                <div id="progress-dots" class="flex w-full justify-between relative">
+                    <div class="absolute top-1/2 left-0 w-full h-1 bg-blue-700 -translate-y-1/2 z-0"></div>
+                    <div id="progress-bar" class="absolute top-1/2 left-0 w-0 h-1 bg-yellow-400 -translate-y-1/2 z-0 transition-all duration-300"></div>
+                    
+                    <div class="step-dot z-10 w-4 h-4 rounded-full bg-yellow-400 border-2 border-blue-800"></div>
+                    <div class="step-dot z-10 w-4 h-4 rounded-full bg-blue-700 border-2 border-blue-800"></div>
+                    <div class="step-dot z-10 w-4 h-4 rounded-full bg-blue-700 border-2 border-blue-800"></div>
+                    <div class="step-dot z-10 w-4 h-4 rounded-full bg-blue-700 border-2 border-blue-800"></div>
+                    <div class="step-dot z-10 w-4 h-4 rounded-full bg-blue-700 border-2 border-blue-800"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Body -->
+        <form id="multiStepForm" class="p-8">
+            
+            <!-- STEP 1: Posisi -->
+            <div class="step-content active" data-step="1">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Pilih Posisi yang Dilamar</h3>
+                <div class="space-y-4">
+                    <label class="flex items-center p-4 border-2 border-gray-100 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all">
+                        <input type="radio" name="jabatan" value="FUELMAN" class="w-5 h-5 text-blue-600" required>
+                        <div class="ml-4">
+                            <span class="block font-bold text-gray-800">FUELMAN</span>
+                            <span class="text-sm text-gray-500">Operasional pengisian bahan bakar</span>
+                        </div>
+                    </label>
+                    <label class="flex items-center p-4 border-2 border-gray-100 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all">
+                        <input type="radio" name="jabatan" value="DRIVER FUEL TRUCK" class="w-5 h-5 text-blue-600">
+                        <div class="ml-4">
+                            <span class="block font-bold text-gray-800">DRIVER FUEL TRUCK</span>
+                            <span class="text-sm text-gray-500">Pengemudi truk tangki bahan bakar</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- STEP 2: Identitas Dasar -->
+            <div class="step-content" data-step="2">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Data Pribadi (1/2)</h3>
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" name="nama" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Sesuai KTP">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">NIK KTP</label>
+                        <input type="number" name="nik" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="16 digit nomor NIK">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal Lahir</label>
+                        <input type="date" name="tgl_lahir" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Lokasi & Kontak -->
+            <div class="step-content" data-step="3">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Data Pribadi (2/2)</h3>
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">No HP (WhatsApp)</label>
+                        <input type="tel" name="whatsapp" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Contoh: 08123456789">
+                        <p class="text-xs text-blue-600 mt-1">*Pastikan nomor terhubung WhatsApp & aktif</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Alamat Lengkap (Sesuai KTP)</label>
+                        <textarea name="alamat_ktp" required rows="2" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Alamat lengkap sesuai KTP"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Domisili Saat Ini</label>
+                        <input type="text" name="domisili" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Kota/Kab, Provinsi">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Pendidikan & Pengalaman -->
+            <div class="step-content" data-step="4">
+                <h3 class="text-xl font-bold text-gray-800 mb-6">Pendidikan & Pengalaman</h3>
+                <div class="space-y-5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-1">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Pendidikan Terakhir</label>
+                            <select name="pendidikan" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                                <option value="">Pilih</option>
+                                <option value="SMA/SMK">SMA/SMK</option>
+                                <option value="D1-D3">Diploma</option>
+                                <option value="S1/D4">Sarjana</option>
+                            </select>
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Sekolah</label>
+                            <input type="text" name="asal_sekolah" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Instansi">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Pengalaman Kerja</label>
+                        <textarea name="pengalaman" required rows="3" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Sebutkan pengalaman kerja Anda..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Keluarga di PT. Bina Sarana Sukses?</label>
+                        <input type="text" name="keluarga" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Jika ya, sebutkan nama & hubungan">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Unggah Berkas -->
+            <div class="step-content" data-step="5">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Unggah Berkas Lamaran</h3>
+                <p class="text-sm text-gray-500 mb-6">Silakan unggah dokumen lamaran Anda dalam format PDF atau Gambar.</p>
+                
+                <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl p-6 space-y-6 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                        </div>
+                        <h4 class="text-sm font-bold text-gray-700 mb-1">CV & Surat Lamaran</h4>
+                        <p class="text-xs text-gray-500 mb-4">Pastikan berkas terbaca dengan jelas</p>
+                        
+                        <input type="file" id="file_cv" name="file_cv" required class="text-sm block w-full max-w-xs mx-auto file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-800 file:text-white hover:file:bg-blue-900 cursor-pointer">
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex items-start">
+                    <input type="checkbox" required class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <label class="ml-3 text-sm text-gray-600 italic">Saya menyatakan bahwa berkas yang saya unggah adalah benar dan asli milik saya.</label>
+                </div>
+            </div>
+
+            <!-- Footer Navigation -->
+            <div class="mt-10 flex items-center justify-between border-t pt-6">
+                <button type="button" id="prevBtn" class="px-6 py-2 rounded-lg text-gray-500 font-semibold hover:bg-gray-100 transition-colors hidden">
+                    Kembali
+                </button>
+                <div class="flex-1"></div>
+                <button type="button" id="nextBtn" class="px-8 py-3 bg-blue-800 text-white font-bold rounded-xl shadow-lg hover:bg-blue-900 transform active:scale-95 transition-all">
+                    Selanjutnya
+                </button>
+                <button type="submit" id="submitBtn" class="px-8 py-3 bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 transform active:scale-95 transition-all hidden">
+                    Kirim Lamaran
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Footer -->
+    <div class="text-gray-400 text-xs text-center">
+        <p>&copy; 2026 PT. Bina Sarana Sukses - People Development Logistik</p>
+        <p class="mt-1">Seluruh data akan diproses secara rahasia.</p>
+    </div>
+
+    <!-- Modal Success -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-8 max-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2" id="modalTitle">Terkirim!</h2>
+            <p class="text-gray-600 mb-6" id="modalMessage">Data rekrutmen Anda telah diterima oleh PT. Bina Sarana Sukses. Mohon tunggu informasi selanjutnya melalui nomor WhatsApp Anda.</p>
+            <button onclick="location.reload()" class="w-full bg-blue-800 text-white py-3 rounded-xl font-bold">Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        // INTEGRASI GOOGLE APPS SCRIPT
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzgbFKi0J7-Bl5TYYGy9tZt1XRKOQwN-8gF4cd_HmS-hTY-rxpCPrL-8xviNxMj2pb/exec";
+
+        let currentStep = 1;
+        const totalSteps = 5;
+        const form = document.getElementById('multiStepForm');
+        const steps = document.querySelectorAll('.step-content');
+        const dots = document.querySelectorAll('.step-dot');
+        const progressBar = document.getElementById('progress-bar');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function updateUI() {
+            steps.forEach(step => {
+                step.classList.remove('active');
+                if(parseInt(step.dataset.step) === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                if(index + 1 < currentStep) {
+                    dot.classList.replace('bg-blue-700', 'bg-yellow-400');
+                } else if(index + 1 === currentStep) {
+                    dot.classList.add('ring-4', 'ring-blue-100', 'bg-yellow-400');
+                } else {
+                    dot.classList.replace('bg-yellow-400', 'bg-blue-700');
+                    dot.classList.remove('ring-4', 'ring-blue-100');
+                }
+            });
+
+            const progressWidth = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progressBar.style.width = `${progressWidth}%`;
+
+            prevBtn.classList.toggle('hidden', currentStep === 1);
+            if(currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function validateStep() {
+            const currentStepEl = document.querySelector(`.step-content[data-step="${currentStep}"]`);
+            const inputs = currentStepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+
+            if(currentStep === 1) {
+                const radio = currentStepEl.querySelector('input[name="jabatan"]:checked');
+                if(!radio) {
+                    alert('Silakan pilih salah satu jabatan.');
+                    isValid = false;
+                }
+            }
+
+            inputs.forEach(input => {
+                if(!input.value) {
+                    input.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    input.classList.remove('border-red-500');
+                }
+            });
+
+            return isValid;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if(validateStep()) {
+                currentStep++;
+                updateUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentStep--;
+            updateUI();
+        });
+
+        async function getFileData(file) {
+            if (!file) return null;
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve({
+                    base64: reader.result.split(',')[1],
+                    type: file.type,
+                    name: file.name
+                });
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.innerText = "Mengirim Berkas...";
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+
+            try {
+                const formData = new FormData(form);
+                const payload = {};
+                
+                formData.forEach((value, key) => {
+                    if (!(value instanceof File)) {
+                        payload[key] = value;
+                    }
+                });
+
+                // Memproses satu file CV & Surat Lamaran
+                payload.file_cv = await getFileData(document.getElementById('file_cv').files[0]);
+
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    mode: 'no-cors'
+                });
+
+                document.getElementById('successModal').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('modalTitle').innerText = "Gagal Mengirim";
+                document.getElementById('modalMessage').innerText = "Terjadi kendala teknis. Mohon pastikan koneksi internet stabil.";
+                document.getElementById('successModal').classList.remove('hidden');
+            } finally {
+                submitBtn.innerText = "Kirim Lamaran";
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
