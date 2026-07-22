@@ -73,6 +73,13 @@
                             <span class="text-sm text-gray-500">Pengemudi truk tangki bahan bakar</span>
                         </div>
                     </label>
+                    <label class="flex items-center p-4 border-2 border-gray-100 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all">
+                        <input type="radio" name="jabatan" value="STOREMAN" class="w-5 h-5 text-blue-600">
+                        <div class="ml-4">
+                            <span class="block font-bold text-gray-800">STOREMAN</span>
+                            <span class="text-sm text-gray-500">Operasional pergudangan dan logistik</span>
+                        </div>
+                    </label>
                 </div>
             </div>
 
@@ -321,7 +328,7 @@
                     }
                 });
 
-                // Memproses satu file CV & Surat Lamaran
+                // Mengolah unggahan file tunggal
                 payload.file_cv = await getFileData(document.getElementById('file_cv').files[0]);
 
                 await fetch(SCRIPT_URL, {
